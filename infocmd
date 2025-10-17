@@ -1,0 +1,5 @@
+#!/bin/bash
+
+setsid nyxt "$1" > /dev/null 2>&1 < /dev/null &
+sleep 1
+xdotool windowfocus `cat focus.txt`

@@ -1,0 +1,38 @@
+{
+	"test1": {
+		"name": "switchled",
+		"description": "Switches pilot LEDS",
+		"showcommand": "./infocmd https://www.bondmachine.it/examples/basic/switchled",
+		"runcommands": [
+			[
+				"/bin/bash",
+				"-c",
+				"cd /home/mirko/bmexamples/basys3_switchled ; make program > /dev/null 2>&1"
+			]
+		]
+	},
+	"test2": {
+		"name": "dualswitchled",
+		"description": "Switches pilot LEDS on another FPGA",
+		"showcommand": "./infocmd https://www.bondmachine.it/examples/james/dualswitchled",
+		"runcommands": [
+			[
+				"/bin/bash",
+				"-c",
+				"cd /home/mirko/bmexamples/basys3_dualswitchled ; make clusterprogram > /dev/null 2>&1"
+			]
+		]
+	},
+	"ledonoffshell": {
+		"name": "ledonoffshell",
+		"description": "Turns on and off the leds using shell commands",
+		"showcommand": "./infocmd https://www.bondmachine.it/examples/advanced/ledonoffshell",
+		"runcommands": [
+			[
+				"/bin/bash",
+				"-c",
+				"cd /home/mirko/bmexamples/basys3_led_on_off_shell ; make program > /dev/null 2>&1"
+			]
+		]
+	}
+}
