@@ -1,38 +1,65 @@
 {
-	"test1": {
-		"name": "switchled",
-		"description": "Switches pilot LEDS",
-		"showcommand": "./infocmd https://www.bondmachine.it/examples/basic/switchled",
-		"runcommands": [
-			[
-				"/bin/bash",
-				"-c",
-				"cd /home/mirko/bmexamples/basys3_switchled ; make program > /dev/null 2>&1"
+	"showcommand": "./infocmd https://www.bondmachine.it/examples/james",
+	"entries": {
+		"switchled": {
+			"name": "switchled",
+			"description": "Switches pilot LEDS",
+			"showcommand": "./infocmd https://www.bondmachine.it/examples/basic/switchled",
+			"runcommands": [
+				[
+					"/bin/bash",
+					"-c",
+					"cd /home/mirko/bmexamples/basys3_switchled ; make fast_program > /dev/null 2>&1"
+				]
 			]
-		]
-	},
-	"test2": {
-		"name": "dualswitchled",
-		"description": "Switches pilot LEDS on another FPGA",
-		"showcommand": "./infocmd https://www.bondmachine.it/examples/james/dualswitchled",
-		"runcommands": [
-			[
-				"/bin/bash",
-				"-c",
-				"cd /home/mirko/bmexamples/basys3_dualswitchled ; make clusterprogram > /dev/null 2>&1"
+		},
+		"dualswitchled": {
+			"name": "dualswitchled",
+			"description": "Switches pilot LEDS on another FPGA",
+			"showcommand": "./infocmd https://www.bondmachine.it/examples/james/dualswitchled",
+			"runcommands": [
+				[
+					"/bin/bash",
+					"-c",
+					"cd /home/mirko/bmexamples/basys3_dualswitchled ; make clusterfastprogram > /dev/null 2>&1"
+				]
 			]
-		]
-	},
-	"ledonoffshell": {
-		"name": "ledonoffshell",
-		"description": "Turns on and off the leds using shell commands",
-		"showcommand": "./infocmd https://www.bondmachine.it/examples/advanced/ledonoffshell",
-		"runcommands": [
-			[
-				"/bin/bash",
-				"-c",
-				"cd /home/mirko/bmexamples/basys3_led_on_off_shell ; make program > /dev/null 2>&1"
+		},
+		"supercarsingle": {
+			"name": "supercarsingle",
+			"description": "Single board supercar",
+			"showcommand": "./infocmd https://www.bondmachine.it/examples/bmexamples/supercarsingle",
+			"runcommands": [
+				[
+					"/bin/bash",
+					"-c",
+					"cd /home/mirko/bmexamples/basys3_supercar_single ; make fast_program > /dev/null 2>&1"
+				]
 			]
-		]
+		},
+		"supercarfull": {
+			"name": "supercarfull",
+			"description": "Multiple board supercar",
+			"showcommand": "./infocmd https://www.bondmachine.it/examples/james/supercarfull",
+			"runcommands": [
+				[
+					"/bin/bash",
+					"-c",
+					"cd /home/mirko/bmexamples/basys3_supercar_full ; make clusterfastprogram > /dev/null 2>&1"
+				]
+			]
+		},
+		"ledonoffshell": {
+			"name": "ledonoffshell",
+			"description": "Turns on and off the leds using shell commands",
+			"showcommand": "./infocmd https://www.bondmachine.it/examples/advanced/ledonoffshell",
+			"runcommands": [
+				[
+					"/bin/bash",
+					"-c",
+					"cd /home/mirko/bmexamples/basys3_led_on_off_shell ; make fast_program > /dev/null 2>&1"
+				]
+			]
+		}
 	}
 }

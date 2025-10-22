@@ -22,7 +22,7 @@ def run_example(config, choice):
 	with open('running.txt', 'w') as f:
 		f.write(choice)
 
-	example = config[choice]
+	example = config['entries'][choice]
 
 	for cmd in example['runcommands']:
 		try:
@@ -40,7 +40,7 @@ def monitor_example(config, choice):
 	with open('running.txt', 'w') as f:
 		f.write(choice)
 
-	example = config[choice]
+	example = config['entries'][choice]
 
 	with open('flashing.txt', 'w') as f:
 		f.write('flashing')
@@ -77,7 +77,7 @@ def monitor_example(config, choice):
 
 def chosen(config, choice, prompt="What do you want to do?"):
 	options = ["Run the example", "Back to menu"]
-	example=config[choice]
+	example=config['entries'][choice]
 	os.remove('choice.txt') 
 	whiptail_cmd = 'whiptail --title "Example {}" --menu "{}" 20 78 10'.format(example['name'], prompt)
 
@@ -87,7 +87,7 @@ def chosen(config, choice, prompt="What do you want to do?"):
 
 	cmd = ['/bin/bash', '-c', whiptail_cmd]
 
-	showcmd = config[choice].get('showcommand', None)
+	showcmd = config['entries'][choice].get('showcommand', None)
 	try:
 		p = subprocess.Popen(showcmd, shell=True)
 		
@@ -118,10 +118,17 @@ def chooser(config, prompt="Choose an example:"):
 	"""
 	Display a list of options using whiptail and return the selected option.
 	"""
-	if os.path.exists('running.txt'):
+	if 'showcommand' in config:
+		shocmd = config['showcommand']
+		try:
+			subprocess.run(shocmd, shell=True)
+		except Exception as e:
+			print(f"Error running showcommand: {e}")
+			return None
+	elif os.path.exists('running.txt'):
 		with open('running.txt', 'r') as f:
 			running_example = f.read().strip()
-			example=config[running_example]
+			example=config['entries'][running_example]
 			running_info= f"Currently running: {example['name']}\n{example['description']}\n"
 			prompt = f"{running_info}"+"\n\n"+prompt
 
@@ -133,7 +140,7 @@ def chooser(config, prompt="Choose an example:"):
 				return None
 
 	if os.path.exists('choice.txt'): os.remove('choice.txt')
-	options = [f"{value['name']}: {value['description']}" for key, value in config.items()]
+	options = [f"{value['name']}: {value['description']}" for key, value in config['entries'].items()]
 	whiptail_cmd = 'whiptail --title "Example Chooser" --menu "{}" 20 78 7'.format(prompt)
 	for i, option in enumerate(options):
 		whiptail_cmd += ' "{}" "{}"'.format(i+1, option)
@@ -147,10 +154,12 @@ def chooser(config, prompt="Choose an example:"):
 			with open('choice.txt', 'r') as f:
 				choice_index = int(f.read().strip()) - 1
 				if 0 <= choice_index < len(options):
-					selected_key = list(config.keys())[choice_index]
+					selected_key = options[choice_index].split(":")[0]
 					return selected_key
 				else:
 					return None
+		else:
+			sys.exit(0)
 	
 	except Exception as e:
 		print(f"Error running whiptail: {e}")
@@ -170,7 +179,7 @@ def main():
 
 	while True:	
 		choice = chooser(config)
-		if choice is not None and choice in config:
+		if (choice is not None) and (choice in config['entries']):
 			chosen(config, choice)
 
 if __name__ == "__main__":
